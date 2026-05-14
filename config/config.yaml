@@ -17,6 +17,7 @@ ammeters:
 testing:
   startup_delay_seconds: 3
   measurements_count: 5
+  total_duration_seconds: 5
   sampling_frequency_hz: 1
 
 result_management:

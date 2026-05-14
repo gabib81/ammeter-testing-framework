@@ -120,6 +120,7 @@ class ReportWriter:
         Saves a readable Markdown report with the main analysis summary.
         """
         report_file_path = run_dir / "report.md"
+        testing_config = config["testing"]
 
         lines = [
             "# Ammeter Test Report",
@@ -127,8 +128,9 @@ class ReportWriter:
             "## Run Metadata",
             "",
             f"- Created at: {datetime.now().isoformat()}",
-            f"- Measurements count: {config['testing']['measurements_count']}",
-            f"- Sampling frequency Hz: {config['testing']['sampling_frequency_hz']}",
+            f"- Configured measurements count: {testing_config['measurements_count']}",
+            f"- Total duration seconds: {testing_config.get('total_duration_seconds', 'N/A')}",
+            f"- Sampling frequency Hz: {testing_config['sampling_frequency_hz']}",
             "",
             "## Summary",
             "",
@@ -152,35 +154,35 @@ class ReportWriter:
                 f"| {self._format_metric(analysis['coefficient_of_variation'])} |"
             )
 
-            if reliability_assessment:
+        if reliability_assessment:
+            lines.extend([
+                "",
+                "## Reliability Assessment",
+                "",
+                reliability_assessment["methodology"],
+                "",
+                reliability_assessment["limitation"],
+                "",
+                "| Rank | Ammeter | Success Rate | Std Dev | Coefficient of Variation |",
+                "|---:|---|---:|---:|---:|"
+            ])
+
+            for item in reliability_assessment["ranking"]:
+                lines.append(
+                    f"| {item['rank']} "
+                    f"| {item['ammeter_name']} "
+                    f"| {self._format_metric(item['success_rate'], '%', 2)} "
+                    f"| {self._format_metric(item['standard_deviation'])} "
+                    f"| {self._format_metric(item['coefficient_of_variation'])} |"
+                )
+
+            most_reliable = reliability_assessment["most_reliable_ammeter"]
+
+            if most_reliable:
                 lines.extend([
                     "",
-                    "## Reliability Assessment",
-                    "",
-                    reliability_assessment["methodology"],
-                    "",
-                    reliability_assessment["limitation"],
-                    "",
-                    "| Rank | Ammeter | Success Rate | Std Dev | Coefficient of Variation |",
-                    "|---:|---|---:|---:|---:|"
+                    f"Most reliable ammeter based on this run: **{most_reliable['ammeter_name']}**"
                 ])
-
-                for item in reliability_assessment["ranking"]:
-                    lines.append(
-                        f"| {item['rank']} "
-                        f"| {item['ammeter_name']} "
-                        f"| {self._format_metric(item['success_rate'], '%', 2)} "
-                        f"| {self._format_metric(item['standard_deviation'])} "
-                        f"| {self._format_metric(item['coefficient_of_variation'])} |"
-                    )
-
-                most_reliable = reliability_assessment["most_reliable_ammeter"]
-
-                if most_reliable:
-                    lines.extend([
-                        "",
-                        f"Most reliable ammeter based on this run: **{most_reliable['ammeter_name']}**"
-                    ])
 
         lines.extend([
             "",
