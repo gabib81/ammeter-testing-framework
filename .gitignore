@@ -33,3 +33,5 @@ htmlcov/
 
 # Generated result runs
 results/
+
+# Keep sample_results committed as part of the assignment deliverables

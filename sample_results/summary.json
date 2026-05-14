@@ -1,0 +1,257 @@
+{
+    "metadata": {
+        "created_at": "2026-05-14T11:43:35.272761",
+        "config": {
+            "ammeters": {
+                "greenlee": {
+                    "name": "Greenlee",
+                    "port": 5001,
+                    "command": "MEASURE_GREENLEE -get_measurement"
+                },
+                "entes": {
+                    "name": "ENTES",
+                    "port": 5002,
+                    "command": "MEASURE_ENTES -get_data"
+                },
+                "circutor": {
+                    "name": "CIRCUTOR",
+                    "port": 5003,
+                    "command": "MEASURE_CIRCUTOR -get_measurement -current"
+                }
+            },
+            "testing": {
+                "startup_delay_seconds": 3,
+                "measurements_count": 5,
+                "total_duration_seconds": 5,
+                "sampling_frequency_hz": 1
+            },
+            "result_management": {
+                "output_dir": "results"
+            }
+        }
+    },
+    "results": {
+        "greenlee": {
+            "ammeter_type": "greenlee",
+            "ammeter_name": "Greenlee",
+            "port": 5001,
+            "command": "MEASURE_GREENLEE -get_measurement",
+            "started_at": "2026-05-14T11:43:23.004590",
+            "finished_at": "2026-05-14T11:43:27.069023",
+            "measurements_requested": 5,
+            "configured_measurements_count": 5,
+            "total_duration_seconds": 5,
+            "sampling_frequency_hz": 1,
+            "successful_samples_count": 5,
+            "failed_samples_count": 0,
+            "samples": [
+                {
+                    "sample_index": 1,
+                    "timestamp": "2026-05-14T11:43:23.004611",
+                    "value": 0.36098170770379684,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 2,
+                    "timestamp": "2026-05-14T11:43:24.007003",
+                    "value": 0.49553272574111534,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 3,
+                    "timestamp": "2026-05-14T11:43:25.010939",
+                    "value": 0.15897689054098046,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 4,
+                    "timestamp": "2026-05-14T11:43:26.037526",
+                    "value": 0.843014553863852,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 5,
+                    "timestamp": "2026-05-14T11:43:27.055102",
+                    "value": 0.010501670874193096,
+                    "status": "success"
+                }
+            ],
+            "analysis": {
+                "total_samples": 5,
+                "successful_samples": 5,
+                "failed_samples": 0,
+                "success_rate": 100.0,
+                "failure_rate": 0.0,
+                "mean": 0.37380150974478754,
+                "median": 0.36098170770379684,
+                "standard_deviation": 0.32143432726734966,
+                "min": 0.010501670874193096,
+                "max": 0.843014553863852,
+                "range": 0.832512882989659,
+                "coefficient_of_variation": 0.8599064446979053
+            }
+        },
+        "entes": {
+            "ammeter_type": "entes",
+            "ammeter_name": "ENTES",
+            "port": 5002,
+            "command": "MEASURE_ENTES -get_data",
+            "started_at": "2026-05-14T11:43:27.071388",
+            "finished_at": "2026-05-14T11:43:31.164369",
+            "measurements_requested": 5,
+            "configured_measurements_count": 5,
+            "total_duration_seconds": 5,
+            "sampling_frequency_hz": 1,
+            "successful_samples_count": 5,
+            "failed_samples_count": 0,
+            "samples": [
+                {
+                    "sample_index": 1,
+                    "timestamp": "2026-05-14T11:43:27.071412",
+                    "value": 97.67941764427532,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 2,
+                    "timestamp": "2026-05-14T11:43:28.085646",
+                    "value": 48.64263580398941,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 3,
+                    "timestamp": "2026-05-14T11:43:29.108740",
+                    "value": 37.37454473032154,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 4,
+                    "timestamp": "2026-05-14T11:43:30.126316",
+                    "value": 49.102849010502005,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 5,
+                    "timestamp": "2026-05-14T11:43:31.148488",
+                    "value": 53.43902238994774,
+                    "status": "success"
+                }
+            ],
+            "analysis": {
+                "total_samples": 5,
+                "successful_samples": 5,
+                "failed_samples": 0,
+                "success_rate": 100.0,
+                "failure_rate": 0.0,
+                "mean": 57.247693915807204,
+                "median": 49.102849010502005,
+                "standard_deviation": 23.369626893870553,
+                "min": 37.37454473032154,
+                "max": 97.67941764427532,
+                "range": 60.30487291395378,
+                "coefficient_of_variation": 0.4082195333184896
+            }
+        },
+        "circutor": {
+            "ammeter_type": "circutor",
+            "ammeter_name": "CIRCUTOR",
+            "port": 5003,
+            "command": "MEASURE_CIRCUTOR -get_measurement -current",
+            "started_at": "2026-05-14T11:43:31.166341",
+            "finished_at": "2026-05-14T11:43:35.267579",
+            "measurements_requested": 5,
+            "configured_measurements_count": 5,
+            "total_duration_seconds": 5,
+            "sampling_frequency_hz": 1,
+            "successful_samples_count": 5,
+            "failed_samples_count": 0,
+            "samples": [
+                {
+                    "sample_index": 1,
+                    "timestamp": "2026-05-14T11:43:31.166367",
+                    "value": 0.024886277030227996,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 2,
+                    "timestamp": "2026-05-14T11:43:32.181200",
+                    "value": 0.043958006044444574,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 3,
+                    "timestamp": "2026-05-14T11:43:33.194935",
+                    "value": 0.01041745033227955,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 4,
+                    "timestamp": "2026-05-14T11:43:34.223432",
+                    "value": 0.049943529000325185,
+                    "status": "success"
+                },
+                {
+                    "sample_index": 5,
+                    "timestamp": "2026-05-14T11:43:35.245952",
+                    "value": 0.04931896515372022,
+                    "status": "success"
+                }
+            ],
+            "analysis": {
+                "total_samples": 5,
+                "successful_samples": 5,
+                "failed_samples": 0,
+                "success_rate": 100.0,
+                "failure_rate": 0.0,
+                "mean": 0.035704845512199504,
+                "median": 0.043958006044444574,
+                "standard_deviation": 0.017411869506490516,
+                "min": 0.01041745033227955,
+                "max": 0.049943529000325185,
+                "range": 0.03952607866804564,
+                "coefficient_of_variation": 0.48766124756207924
+            }
+        }
+    },
+    "reliability_assessment": {
+        "methodology": "Reliability is ranked by highest success rate first, then by lowest coefficient of variation. Lower coefficient of variation indicates more stable measurements relative to the mean current.",
+        "limitation": "No ground-truth reference current is provided by the emulator environment, therefore this assessment measures relative precision and consistency rather than absolute accuracy.",
+        "most_reliable_ammeter": {
+            "ammeter_type": "entes",
+            "ammeter_name": "ENTES",
+            "success_rate": 100.0,
+            "standard_deviation": 23.369626893870553,
+            "coefficient_of_variation": 0.4082195333184896,
+            "stability_score": 0.4082195333184896,
+            "rank": 1
+        },
+        "ranking": [
+            {
+                "ammeter_type": "entes",
+                "ammeter_name": "ENTES",
+                "success_rate": 100.0,
+                "standard_deviation": 23.369626893870553,
+                "coefficient_of_variation": 0.4082195333184896,
+                "stability_score": 0.4082195333184896,
+                "rank": 1
+            },
+            {
+                "ammeter_type": "circutor",
+                "ammeter_name": "CIRCUTOR",
+                "success_rate": 100.0,
+                "standard_deviation": 0.017411869506490516,
+                "coefficient_of_variation": 0.48766124756207924,
+                "stability_score": 0.48766124756207924,
+                "rank": 2
+            },
+            {
+                "ammeter_type": "greenlee",
+                "ammeter_name": "Greenlee",
+                "success_rate": 100.0,
+                "standard_deviation": 0.32143432726734966,
+                "coefficient_of_variation": 0.8599064446979053,
+                "stability_score": 0.8599064446979053,
+                "rank": 3
+            }
+        ]
+    }
+}
