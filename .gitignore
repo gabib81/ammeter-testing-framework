@@ -28,5 +28,8 @@ htmlcov/
 *.tmp
 *.temp
 
-# Optional: ignore old result runs
-# Keep one sample result if needed, but avoid uploading many old runs
+# Local environment files
+.env
+
+# Generated result runs
+results/
